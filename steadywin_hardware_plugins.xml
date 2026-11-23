@@ -1,0 +1,7 @@
+<library path="steadywin_can_hardware">
+  <class name="steadywin_can_hardware/SteadyWinHardware"
+         type="steadywin_can_hardware::SteadyWinHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Custom ros2_control hardware interface for 12 SteadyWin GIM6010-8 motors via SocketCAN with 8:1 gear ratio.</description>
+  </class>
+</library>
