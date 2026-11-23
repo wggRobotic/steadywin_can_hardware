@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot name="steadywin_test_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <link name="base_link"/>
+  
+  <link name="rotor_link"/>
+  
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="rotor_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1000.0" upper="1000.0" effort="10.0" velocity="10.0"/>
+  </joint>
+
+  <!-- ros2_control Definition für 1 Motor -->
+  <ros2_control name="SteadyWinTestSystem" type="system">
+    <hardware>
+      <plugin>steadywin_can_hardware/SteadyWinHardware</plugin>
+    </hardware>
+    
+    <joint name="joint_1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>
