@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <robot name="steadywin_test_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="control_mode" default="position"/>
 
   <link name="base_link"/>
   
@@ -19,9 +20,42 @@
     </hardware>
     
     <joint name="joint_1">
-      <command_interface name="position"/>
+      <param name="node_id">1</param>
+      <xacro:if value="${'$(arg control_mode)' == 'position'}">
+        <command_interface name="position"/>
+      </xacro:if>
+      <xacro:if value="${'$(arg control_mode)' == 'velocity'}">
+        <command_interface name="velocity"/>
+      </xacro:if>
+      <xacro:if value="${'$(arg control_mode)' == 'mit'}">
+        <command_interface name="position"/>
+        <command_interface name="velocity"/>
+        <command_interface name="effort"/>
+        <command_interface name="kp"/>
+        <command_interface name="kd"/>
+      </xacro:if>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <state_interface name="torque_setpoint"/>
+      <state_interface name="iq_setpoint"/>
+      <state_interface name="iq_measured"/>
+      <state_interface name="bus_voltage"/>
+      <state_interface name="bus_current"/>
+      <state_interface name="axis_error"/>
+      <state_interface name="axis_state"/>
+      <state_interface name="axis_flags"/>
+      <state_interface name="protocol_version"/>
+      <state_interface name="hardware_major"/>
+      <state_interface name="hardware_minor"/>
+      <state_interface name="hardware_revision"/>
+      <state_interface name="firmware_major"/>
+      <state_interface name="firmware_minor"/>
+      <state_interface name="firmware_patch"/>
+      <state_interface name="system_error"/>
+      <state_interface name="motor_error"/>
+      <state_interface name="encoder_error"/>
+      <state_interface name="controller_error"/>
     </joint>
   </ros2_control>
 

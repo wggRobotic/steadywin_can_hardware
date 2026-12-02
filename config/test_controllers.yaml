@@ -8,7 +8,30 @@ controller_manager:
     forward_position_controller:
       type: position_controllers/JointGroupPositionController
 
+    forward_velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+    mit_forward_controller:
+      type: forward_command_controller/MultiInterfaceForwardCommandController
+
 forward_position_controller:
   ros__parameters:
     joints:
       - joint_1
+
+forward_velocity_controller:
+  ros__parameters:
+    joints:
+      - joint_1
+
+mit_forward_controller:
+  ros__parameters:
+    joint: joint_1
+    # MIT commands are sent in this same order: position [rad], velocity
+    # [rad/s], torque feed-forward [Nm], kp, kd.
+    interface_names:
+      - position
+      - velocity
+      - effort
+      - kp
+      - kd

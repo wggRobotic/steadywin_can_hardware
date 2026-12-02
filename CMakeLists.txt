@@ -10,13 +10,20 @@ find_package(ament_cmake REQUIRED)
 find_package(hardware_interface REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(std_srvs REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 
 # C++ Shared Library erstellen
 add_library(
   steadywin_can_hardware
   SHARED
+  src/can_utils.cpp
+  src/mit_control.cpp
+  src/position_control.cpp
   src/steadywin_hardware.cpp
+  src/steadywin_hardware_read.cpp
+  src/steadywin_hardware_write.cpp
+  src/velocity_control.cpp
 )
 
 # Include-Verzeichnisse bekannt machen
@@ -29,6 +36,7 @@ ament_target_dependencies(
   pluginlib
   rclcpp
   rclcpp_lifecycle
+  std_srvs
 )
 
 pluginlib_export_plugin_description_file(hardware_interface steadywin_hardware_plugins.xml)
@@ -40,7 +48,14 @@ install(
 )
 
 install(
-  DIRECTORY launch
+  DIRECTORY launch/
+  DESTINATION share/${PROJECT_NAME}/launch
+  FILES_MATCHING
+  PATTERN "*.launch.py"
+)
+
+install(
+  DIRECTORY config
   DESTINATION share/${PROJECT_NAME}
 )
 
@@ -55,6 +70,12 @@ install(
 )
 
 ament_export_libraries(steadywin_can_hardware)
-ament_export_dependencies(hardware_interface pluginlib rclcpp rclcpp_lifecycle)
+ament_export_dependencies(
+  hardware_interface
+  pluginlib
+  rclcpp
+  rclcpp_lifecycle
+  std_srvs
+)
 
 ament_package()
